@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://supnum.com/serveur"
+           xmlns:tns="http://supnum.com/serveur"
+           elementFormDefault="qualified">
+
+    <!-- Type Serveur -->
+    <xs:complexType name="ServeurType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:long"/>
+            <xs:element name="nom" type="xs:string"/>
+            <xs:element name="statut" type="xs:boolean"/>
+            <xs:element name="ipAdress" type="xs:string"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===== CREATE Serveur ===== -->
+    <xs:element name="CreateServeurRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="nom" type="xs:string"/>
+                <xs:element name="ipAdress" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="CreateServeurResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serveur" type="tns:ServeurType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== LIST Serveurs ===== -->
+    <xs:element name="ListServeursRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <!-- Requête vide, mais avec une structure définie -->
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="ListServeursResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serveurs" type="tns:ServeurType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== RENAME Serveur ===== -->
+    <xs:element name="RenameServeurRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+                <xs:element name="nouveauNom" type="xs:string"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="RenameServeurResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serveur" type="tns:ServeurType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== START Serveur ===== -->
+    <xs:element name="StartServeurRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="StartServeurResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serveur" type="tns:ServeurType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== STOP Serveur ===== -->
+    <xs:element name="StopServeurRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="StopServeurResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="serveur" type="tns:ServeurType"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- ===== DELETE Serveur ===== -->
+    <xs:element name="DeleteServeurRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="id" type="xs:long"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <xs:element name="DeleteServeurResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="success" type="xs:boolean"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
